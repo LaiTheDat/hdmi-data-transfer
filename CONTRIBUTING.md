@@ -4,8 +4,17 @@ Bug reports and pull requests are welcome in English or Vietnamese.
 
 ## Reporting a problem
 
-Please include the graphics card, the capture card (USB ID if you know it), the phone model with its Android version, and
-the message shown by each app.
+Open a [hardware report](https://github.com/nguyenvancaokyfpt/hdmi-data-transfer/issues/new?template=hardware.yml). The PC app
+collects the technical details for you under **Settings → Copy details**. Reports that a graphics card works are welcome too:
+they turn a beta row of the [compatibility table](README.md#compatibility) into a tested one.
+
+## Supporting another graphics card
+
+File transfer needs nothing special. Claude Code over HDMI needs a way to read 64 bytes at a time from I2C address `0xA0` on the
+port the capture card uses, without administrator rights and without the driver answering from a cache.
+
+Each vendor has one file in `apps/desktop/src/claude/ddc/`. Write an `open` function like those in `intel.rs` and `amd.rs`, add
+it to `DRIVERS` in `mod.rs`, and add a test with stand-in driver functions so the code runs in CI, where no such card exists.
 
 ## Making a change
 

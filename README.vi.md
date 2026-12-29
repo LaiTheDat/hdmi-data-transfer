@@ -60,6 +60,22 @@ sàng** trong Cài đặt.
 > Tắt Night light và HDR của Windows. Chúng làm đổi giá trị màu, mà ở đây màu chính là dữ liệu. App điện thoại sẽ báo
 > nếu phát hiện tình trạng này.
 
+## Tương thích
+
+App chạy trên mọi CPU Intel hoặc AMD 64-bit. Điều quyết định là đồ họa nào đang xuất ra cổng HDMI bạn dùng.
+
+| Đồ họa | Gửi file | Claude Code qua HDMI |
+|---|---|---|
+| NVIDIA | ✅ Đã thử trên RTX 5080 | ✅ Đã thử trên RTX 5080 |
+| Intel, Core thế hệ 12 trở lên, Arc | 🧪 Beta | 🧪 Beta |
+| AMD Radeon, Ryzen có đồ họa Radeon | 🧪 Beta | 🧪 Beta |
+| Intel đời cũ, Windows trên ARM, bộ chuyển USB ra màn hình | 🧪 Chưa thử | ❌ Driver không cho đọc kênh DDC |
+
+🧪 **Beta** nghĩa là viết theo tài liệu công khai của hãng và mới thử với driver giả lập, chưa chạy trên máy thật. Nếu bạn có
+máy như vậy, hãy gửi [báo cáo phần cứng](https://github.com/nguyenvancaokyfpt/hdmi-data-transfer/issues/new?template=hardware.yml),
+kể cả khi mọi thứ chạy tốt. Nút **Cài đặt → Sao chép thông tin** trong app PC lấy sẵn những gì cần gửi. Bản sửa lỗi luôn được
+hoan nghênh, xem [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Claude Code qua HDMI
 
 Máy tính không có mạng vẫn dùng được Claude Code: yêu cầu đi trong hình HDMI sang điện thoại, điện thoại gọi Internet
@@ -95,7 +111,7 @@ lời được mã hóa bằng ChaCha20-Poly1305.
 dùng Wi-Fi hay mạng di động. Có thể gửi file cùng lúc với Claude.
 
 > [!NOTE]
-> - Máy tính cần đồ họa **NVIDIA** hoặc **Intel** (Core thế hệ 12 trở lên), vì app đọc kênh DDC qua driver đồ họa. Phần Intel còn mới, chưa thử trên máy thật.
+> - Máy tính cần driver đồ họa được hỗ trợ, vì app đọc kênh DDC qua driver. Xem [Tương thích](#tương-thích).
 > - Chỉ lời gọi API của Claude Code đi qua HDMI. Đăng nhập, tải trang web, MCP server và lệnh trong terminal vẫn dùng mạng của máy tính.
 > - Connector của claude.ai được tắt trong cửa sổ này, vì Claude Code phải gọi thẳng Anthropic để tải chúng.
 > - Trả lời dài sẽ chậm: khoảng 170 byte đã nén mỗi giây.
@@ -218,8 +234,8 @@ GitHub Actions test và build cả hai app ở mỗi lần push. Để phát hà
 trùng số đó; file zip, exe và APK sẽ tự đính kèm vào release:
 
 ```powershell
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 APK phải ký bằng một khóa cố định thì người dùng mới cập nhật đè lên bản cũ được. Khai báo các secret sau trong repo:

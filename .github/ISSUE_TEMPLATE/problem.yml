@@ -1,0 +1,15 @@
+name: Other problem or idea
+description: Anything that is not about a particular graphics card. Cả tiếng Việt cũng được.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: For a problem, include the steps, what you expected and the exact message.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: 1.2.0-beta.1

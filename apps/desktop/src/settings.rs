@@ -1,6 +1,6 @@
 //! The user's choices, kept in `settings.json`, and the "Settings" tab.
 use crate::{SendView, claude, i18n::{self, tr}};
-use gpui_kit::component::{ActiveTheme, Sizable, button::*, h_flex, switch::Switch, tab::{Tab, TabBar}, v_flex};
+use gpui_kit::component::{ActiveTheme, Disableable, Sizable, button::*, h_flex, switch::Switch, tab::{Tab, TabBar}, v_flex};
 use gpui_kit::{prelude::FluentBuilder as _, *};
 use serde::{Deserialize, Serialize};
 use std::{path::PathBuf, sync::Mutex};
@@ -40,6 +40,9 @@ pub fn update(change: impl FnOnce(&mut Settings)) {
         let _ = std::fs::create_dir_all(claude::folder()).and_then(|_| std::fs::write(file(), text));
     }
 }
+
+#[derive(Clone, Copy, PartialEq)]
+pub enum Report { Idle, Working, Copied }
 
 const LANGUAGES: [Option<&str>; 3] = [None, Some("en"), Some("vi")];
 
@@ -81,11 +84,37 @@ impl SendView {
                             }))))
                             .child(Button::new("pick-folder").outline().small().label(tr("Choose folder…")).on_click(cx.listener(|this, _, window, cx| this.pick_claude_folder(window, cx))))),
                 ))
-            .child(section("About", cx).child(
-                h_flex().gap_4().justify_between()
-                    .child(text("HDMI Data", env!("CARGO_PKG_VERSION").into(), cx))
-                    .child(Button::new("project").outline().small().label(tr("Project page")).on_click(|_, _, cx| cx.open_url(env!("CARGO_PKG_REPOSITORY")))),
-            ))
+            .child(section("About", cx)
+                .child(
+                    h_flex().gap_4().justify_between()
+                        .child(text("HDMI Data", env!("CARGO_PKG_VERSION").into(), cx))
+                        .child(Button::new("project").outline().small().label(tr("Project page")).on_click(|_, _, cx| cx.open_url(env!("CARGO_PKG_REPOSITORY")))),
+                )
+                .child(
+                    h_flex().gap_4().justify_between()
+                        .child(text("Report a hardware problem", tr("Copies details of this PC's graphics and drivers, without personal information, to paste into the report."), cx))
+                        .child(h_flex().flex_none().gap_2()
+                            .child(Button::new("copy-report").outline().small()
+                                .label(match self.report { Report::Idle => tr("Copy details"), Report::Working => tr("Copying…"), Report::Copied => tr("Copied") })
+                                .disabled(self.report == Report::Working)
+                                .on_click(cx.listener(|this, _, _, cx| this.copy_report(cx))))
+                            .child(Button::new("open-report").outline().small().label(tr("Open report page"))
+                                .on_click(|_, _, cx| cx.open_url(concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new?template=hardware.yml"))))),
+                ))
+    }
+
+    fn copy_report(&mut self, cx: &mut Context<Self>) {
+        self.report = Report::Working;
+        cx.notify();
+        cx.spawn(async move |this, cx| {
+            let text = cx.background_executor().spawn(async { crate::report::build() }).await;
+            this.update(cx, |this, cx| {
+                cx.write_to_clipboard(ClipboardItem::new_string(text));
+                this.report = Report::Copied;
+                cx.notify();
+            }).ok();
+        })
+        .detach();
     }
 
     fn pick_claude_folder(&mut self, window: &mut Window, cx: &mut Context<Self>) {

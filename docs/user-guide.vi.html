@@ -103,7 +103,7 @@ kbd{font:inherit;font-weight:600}
 </div>
 
 <h2>Claude Code dùng mạng điện thoại</h2>
-<p>Khi máy tính không có mạng, Claude Code có thể gọi Internet qua điện thoại bằng chính dây HDMI đang cắm. Phần này cần đồ họa <b>NVIDIA</b> hoặc <b>Intel</b> (Core thế hệ 12 trở lên) đã cài driver mới, và máy tính đã cài, đăng nhập sẵn Claude Code.</p>
+<p>Khi máy tính không có mạng, Claude Code có thể gọi Internet qua điện thoại bằng chính dây HDMI đang cắm. Phần này cần đồ họa <b>NVIDIA</b>, <b>AMD</b> hoặc <b>Intel</b> (Core thế hệ 12 trở lên) đã cài driver mới, và máy tính đã cài, đăng nhập sẵn Claude Code.</p>
 <div class="two">
 <div>
 <h3>Ghép đôi, chỉ một lần</h3>
@@ -157,7 +157,7 @@ kbd{font:inherit;font-weight:600}
 <tr><td>Máy tính báo “Chưa thấy card”</td><td>Kiểm tra card đã cắm vào điện thoại để có điện chưa, và HDMI có nằm ở card đồ họa không. Nhấn <kbd>Win + P</kbd>, chọn <b>Extend</b>.</td></tr>
 <tr><td>Điện thoại báo “Chưa thấy card HDMI”</td><td>Bật OTG trong cài đặt điện thoại nếu có. Rút ra cắm chặt lại, thử đảo chiều đầu USB‑C hoặc đổi đầu OTG khác.</td></tr>
 <tr><td>Máy tính phát xong nhưng điện thoại chưa đủ</td><td>Bấm <b>Gửi lại</b>. Kiểm tra không có cửa sổ, thông báo hay con trỏ chuột nào nằm trên màn hình của card.</td></tr>
-<tr><td>“Card đồ họa đang đổi màu tín hiệu”</td><td>Tắt Night light, HDR và ứng dụng chỉnh màu màn hình. Trong NVIDIA Control Panel, mục Change resolution, đặt <b>Output dynamic range</b> là <b>Full</b> cho màn hình của card. Với đồ họa Intel, đặt <b>Quantization range</b> là <b>Full</b> trong Intel Graphics Command Center hoặc Intel Graphics Software.</td></tr>
+<tr><td>“Card đồ họa đang đổi màu tín hiệu”</td><td>Tắt Night light, HDR và ứng dụng chỉnh màu màn hình. Trong NVIDIA Control Panel, mục Change resolution, đặt <b>Output dynamic range</b> là <b>Full</b> cho màn hình của card. Với đồ họa Intel, đặt <b>Quantization range</b> là <b>Full</b> trong Intel Graphics Command Center hoặc Intel Graphics Software. Với AMD, đặt <b>Pixel Format</b> là <b>RGB 4:4:4 Full RGB</b> trong AMD Software.</td></tr>
 <tr><td>“Mất tín hiệu, đang chờ máy tính phát tiếp”</td><td>Dây bị lỏng, hoặc máy tính đã dừng. Kiểm tra dây rồi gửi lại.</td></tr>
 <tr><td>Claude báo “đang tìm điện thoại”</td><td>Mở app HDMI Data trên điện thoại và đợi khoảng 15 giây. Nếu vẫn không được, rút card ra cắm lại.</td></tr>
 <tr><td>Claude báo chưa có mạng</td><td>Trong Cài đặt trên điện thoại, bật <b>Cho Claude dùng mạng</b> và xem lại mạng đã chọn.</td></tr>

@@ -113,4 +113,5 @@ jobs:
             echo "::error::Tag $TAG does not match version $version in Cargo.toml"
             exit 1
           fi
-          gh release create "$TAG" dist/*.zip dist/*.exe dist/*.apk --title "HDMI Data $version" --generate-notes --verify-tag
+          case "$version" in *-*) prerelease=1 ;; esac # such as 1.2.0-beta.1
+          gh release create "$TAG" dist/*.zip dist/*.exe dist/*.apk --title "HDMI Data $version" --generate-notes --verify-tag ${prerelease:+--prerelease}

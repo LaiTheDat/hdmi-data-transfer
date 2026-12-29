@@ -2,7 +2,7 @@
 //!
 //! Claude Code talks to a local HTTP port (`http`). Requests are encrypted and sent as video frames,
 //! replies are read from the card's EDID over DDC (`ddc`).
-mod ddc;
+pub mod ddc;
 mod http;
 pub mod view;
 

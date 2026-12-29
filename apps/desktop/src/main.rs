@@ -7,6 +7,7 @@ mod claude;
 mod display;
 mod output;
 mod present;
+mod report;
 mod settings;
 mod single;
 
@@ -33,6 +34,7 @@ struct SendView {
     /// Files already sent in this round, for the summary and for sending again.
     sent: Vec<Item>,
     error: Option<SharedString>,
+    report: settings::Report,
 }
 
 /// Transfer figures at the time of drawing.
@@ -49,7 +51,7 @@ impl SendView {
             }
         })
         .detach();
-        let mut view = SendView { tab: 0, output, claude: Default::default(), card: Self::prepare_card(), job: None, queue: VecDeque::new(), sent: vec![], error: None };
+        let mut view = SendView { tab: 0, output, claude: Default::default(), card: Self::prepare_card(), job: None, queue: VecDeque::new(), sent: vec![], error: None, report: settings::Report::Idle };
         if settings::get().reconnect_claude && claude::was_enabled() && claude::is_paired() { view.enable_claude(true, false, cx); }
         view
     }

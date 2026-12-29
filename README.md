@@ -61,6 +61,22 @@ the app closes, turn off **Keep the card ready** in the settings.
 > Turn off Night light and HDR in Windows. They change colour values, and here the colours are the data. The phone app
 > warns you when it detects this.
 
+## Compatibility
+
+The app runs on any 64-bit Intel or AMD processor. What matters is the graphics that drive the HDMI port in use.
+
+| Graphics | Sending files | Claude Code over HDMI |
+|---|---|---|
+| NVIDIA | ✅ Tested on RTX 5080 | ✅ Tested on RTX 5080 |
+| Intel, 12th generation Core or newer, Arc | 🧪 Beta | 🧪 Beta |
+| AMD Radeon, Ryzen with Radeon graphics | 🧪 Beta | 🧪 Beta |
+| Older Intel, Windows on ARM, USB display adapters | 🧪 Not tried | ❌ No driver access to the DDC channel |
+
+🧪 **Beta** means it was built from the vendor's public documentation and tested only against stand-in drivers, never on real
+hardware. If you have such a PC, please send a
+[hardware report](https://github.com/nguyenvancaokyfpt/hdmi-data-transfer/issues/new?template=hardware.yml), also when it
+works. **Settings → Copy details** in the PC app collects what is needed. Fixes are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Claude Code over HDMI
 
 A PC without a network connection can still use Claude Code. Requests travel to the phone inside the HDMI picture, the
@@ -96,7 +112,7 @@ The phone shows the connection state, the number of requests and the data used. 
 access, or limit it to Wi-Fi or mobile data. Files can be sent while Claude is working.
 
 > [!NOTE]
-> - The PC needs **NVIDIA** or **Intel** graphics (12th generation Core or newer), because the app reads the DDC channel through the graphics driver. Intel support is new and has not been tried on real hardware yet.
+> - The PC needs a supported graphics driver, because the app reads the DDC channel through it. See [Compatibility](#compatibility).
 > - Only Claude Code's API calls go over HDMI. Signing in, fetching web pages, MCP servers and terminal commands still use the PC's own network.
 > - claude.ai connectors are turned off in this window, because Claude Code would contact Anthropic directly to load them.
 > - Long replies are slow: about 170 compressed bytes per second.
@@ -222,8 +238,8 @@ GitHub Actions tests and builds both apps on every push. To publish a release, u
 [CHANGELOG.md](CHANGELOG.md), then push a matching tag. The zip, exe and APK are attached to the release automatically:
 
 ```powershell
-git tag v1.1.0
-git push origin v1.1.0
+git tag v1.2.0
+git push origin v1.2.0
 ```
 
 The APK must always be signed with the same key, or users cannot update over an older version. Add these repository

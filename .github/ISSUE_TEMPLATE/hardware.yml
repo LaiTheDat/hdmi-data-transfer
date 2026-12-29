@@ -1,0 +1,47 @@
+name: Hardware report
+description: Tell us whether HDMI Data works with your graphics card, or what goes wrong. Cả tiếng Việt cũng được.
+labels: [hardware]
+body:
+  - type: markdown
+    attributes:
+      value: Reports that everything works are just as useful as problems. They are how the compatibility table grows.
+  - type: dropdown
+    id: files
+    attributes:
+      label: Sending files
+      options: [Works, Does not work, Not tried]
+    validations:
+      required: true
+  - type: dropdown
+    id: claude
+    attributes:
+      label: Claude Code over HDMI
+      options: [Works, Does not work, Not tried]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: PC details
+      description: Connect the capture card, then in the PC app open Settings, click Copy details and paste here. It contains no personal information.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: port
+    attributes:
+      label: Where the capture card is plugged in
+      placeholder: HDMI on the mainboard, HDMI on the graphics card, DisplayPort adapter, laptop…
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: Include the exact message from each app. Screenshots help. Hide the pairing code and anything private.

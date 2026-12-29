@@ -2,11 +2,14 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 1.2.0-beta.1 (2026-12-30)
+
+Intel and AMD support has only been tested against stand-in drivers. Please report how it works on your PC.
 
 ### Added
 
-- Claude Code over HDMI on PCs with Intel graphics, through the Intel driver's control library. Not yet tried on real hardware.
+- Claude Code over HDMI on PCs with Intel (12th generation Core or newer) and AMD graphics.
+- **Copy details** and **Open report page** in the PC app's settings, for reporting hardware problems.
 
 ### Fixed
 

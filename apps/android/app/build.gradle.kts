@@ -7,8 +7,8 @@ plugins {
 val keystore: String? = System.getenv("ANDROID_KEYSTORE")?.takeIf { it.isNotEmpty() }
 
 // The version comes from the root Cargo.toml so both apps always match
-val appVersion = Regex("""(?m)^version = "(\d+)\.(\d+)\.(\d+)"""").find(providers.fileContents(layout.projectDirectory.file("../../../Cargo.toml")).asText.get())!!
-    .groupValues.drop(1).map(String::toInt)
+val appVersion = Regex("""(?m)^version = "((\d+)\.(\d+)\.(\d+)[^"]*)"""").find(providers.fileContents(layout.projectDirectory.file("../../../Cargo.toml")).asText.get())!!
+    .groupValues.drop(1)
 
 android {
     namespace = "com.hdmitodata.receiver"
@@ -18,8 +18,8 @@ android {
         applicationId = "com.hdmitodata.receiver"
         minSdk = 29
         targetSdk = 36
-        versionCode = appVersion[0] * 10000 + appVersion[1] * 100 + appVersion[2]
-        versionName = appVersion.joinToString(".")
+        versionCode = appVersion[1].toInt() * 10000 + appVersion[2].toInt() * 100 + appVersion[3].toInt()
+        versionName = appVersion[0]
         ndk { abiFilters += "arm64-v8a" }
     }
     buildFeatures { compose = true }

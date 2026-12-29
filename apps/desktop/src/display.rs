@@ -12,7 +12,7 @@ pub struct Card {
     pub height: i32,
 }
 
-fn text(w: &[u16]) -> String {
+pub fn text(w: &[u16]) -> String {
     String::from_utf16_lossy(&w[..w.iter().position(|&c| c == 0).unwrap_or(w.len())])
 }
 
@@ -21,6 +21,26 @@ fn mode(device: &[u16; 32]) -> Option<DEVMODEW> {
         let mut m: DEVMODEW = zeroed();
         m.dmSize = size_of::<DEVMODEW>() as u16;
         (EnumDisplaySettingsW(device.as_ptr(), ENUM_CURRENT_SETTINGS, &mut m) != 0).then_some(m)
+    }
+}
+
+pub struct Gpu { pub name: String, pub pci_vendor: u32 }
+
+/// The graphics card that drives a display. The vendor is 0 if Windows does not say.
+pub fn gpu_of(device: &[u16; 32]) -> Gpu {
+    unsafe {
+        let mut d: DISPLAY_DEVICEW = zeroed();
+        d.cb = size_of::<DISPLAY_DEVICEW>() as u32;
+        let mut i = 0;
+        while EnumDisplayDevicesW(null(), i, &mut d, 0) != 0 {
+            if text(&d.DeviceName) == text(device) {
+                // For example PCI\\VEN_10DE&DEV_2C02&SUBSYS_...
+                let vendor = text(&d.DeviceID).split_once("VEN_").and_then(|(_, v)| u32::from_str_radix(v.get(..4)?, 16).ok());
+                return Gpu { name: text(&d.DeviceString), pci_vendor: vendor.unwrap_or(0) };
+            }
+            i += 1;
+        }
+        Gpu { name: "?".into(), pci_vendor: 0 }
     }
 }
 

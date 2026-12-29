@@ -43,7 +43,7 @@ kbd{font:inherit;font-weight:600}
 
 <h2>Cần có</h2>
 <ul>
-<li>Máy tính Windows 10 hoặc 11, 64-bit, còn trống một cổng HDMI trên card đồ họa.</li>
+<li>Máy tính Windows 10 hoặc 11, 64-bit, còn trống một cổng HDMI.</li>
 <li>Card thu hình HDMI sang USB dùng chip <b>MacroSilicon MS2130</b>. Đã thử với card Waveshare. Card rẻ chip MS2109 không dùng được.</li>
 <li>Điện thoại Android 10 trở lên, chip ARM 64-bit, có hỗ trợ OTG. Đã thử trên Galaxy Note 8.</li>
 <li>Dây hoặc đầu nối HDMI, và đầu chuyển OTG USB‑C.</li>
@@ -59,7 +59,7 @@ kbd{font:inherit;font-weight:600}
 <text x="252" y="48" fill="#16241d">HDMI</text><text x="567" y="48" fill="#16241d">USB, OTG</text>
 </g></svg>
 <ol>
-<li>Cắm HDMI vào cổng của <b>card đồ họa rời</b>. Nếu cắm vào cổng trên mainboard, máy có thể không nhận.</li>
+<li>Cắm HDMI vào cổng của <b>card đồ họa rời</b> nếu máy có. Máy chỉ có đồ họa tích hợp, ví dụ Intel UHD, thì cắm vào cổng trên mainboard.</li>
 <li>Cắm đầu USB của card vào điện thoại qua đầu OTG. Điện thoại cấp điện cho card nên phải cắm bước này thì máy tính mới thấy card.</li>
 </ol>
 
@@ -103,7 +103,7 @@ kbd{font:inherit;font-weight:600}
 </div>
 
 <h2>Claude Code dùng mạng điện thoại</h2>
-<p>Khi máy tính không có mạng, Claude Code có thể gọi Internet qua điện thoại bằng chính dây HDMI đang cắm. Phần này cần card đồ họa <b>NVIDIA</b>, và máy tính đã cài, đăng nhập sẵn Claude Code.</p>
+<p>Khi máy tính không có mạng, Claude Code có thể gọi Internet qua điện thoại bằng chính dây HDMI đang cắm. Phần này cần đồ họa <b>NVIDIA</b> hoặc <b>Intel</b> (Core thế hệ 12 trở lên) đã cài driver mới, và máy tính đã cài, đăng nhập sẵn Claude Code.</p>
 <div class="two">
 <div>
 <h3>Ghép đôi, chỉ một lần</h3>
@@ -157,7 +157,7 @@ kbd{font:inherit;font-weight:600}
 <tr><td>Máy tính báo “Chưa thấy card”</td><td>Kiểm tra card đã cắm vào điện thoại để có điện chưa, và HDMI có nằm ở card đồ họa không. Nhấn <kbd>Win + P</kbd>, chọn <b>Extend</b>.</td></tr>
 <tr><td>Điện thoại báo “Chưa thấy card HDMI”</td><td>Bật OTG trong cài đặt điện thoại nếu có. Rút ra cắm chặt lại, thử đảo chiều đầu USB‑C hoặc đổi đầu OTG khác.</td></tr>
 <tr><td>Máy tính phát xong nhưng điện thoại chưa đủ</td><td>Bấm <b>Gửi lại</b>. Kiểm tra không có cửa sổ, thông báo hay con trỏ chuột nào nằm trên màn hình của card.</td></tr>
-<tr><td>“Card đồ họa đang đổi màu tín hiệu”</td><td>Tắt Night light, HDR và ứng dụng chỉnh màu màn hình. Trong NVIDIA Control Panel, mục Change resolution, đặt <b>Output dynamic range</b> là <b>Full</b> cho màn hình của card.</td></tr>
+<tr><td>“Card đồ họa đang đổi màu tín hiệu”</td><td>Tắt Night light, HDR và ứng dụng chỉnh màu màn hình. Trong NVIDIA Control Panel, mục Change resolution, đặt <b>Output dynamic range</b> là <b>Full</b> cho màn hình của card. Với đồ họa Intel, đặt <b>Quantization range</b> là <b>Full</b> trong Intel Graphics Command Center hoặc Intel Graphics Software.</td></tr>
 <tr><td>“Mất tín hiệu, đang chờ máy tính phát tiếp”</td><td>Dây bị lỏng, hoặc máy tính đã dừng. Kiểm tra dây rồi gửi lại.</td></tr>
 <tr><td>Claude báo “đang tìm điện thoại”</td><td>Mở app HDMI Data trên điện thoại và đợi khoảng 15 giây. Nếu vẫn không được, rút card ra cắm lại.</td></tr>
 <tr><td>Claude báo chưa có mạng</td><td>Trong Cài đặt trên điện thoại, bật <b>Cho Claude dùng mạng</b> và xem lại mạng đã chọn.</td></tr>

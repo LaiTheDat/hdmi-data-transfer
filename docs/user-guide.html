@@ -43,7 +43,7 @@ kbd{font:inherit;font-weight:600}
 
 <h2>What you need</h2>
 <ul>
-<li>A 64-bit Windows 10 or 11 PC with a free HDMI port on the graphics card.</li>
+<li>A 64-bit Windows 10 or 11 PC with a free HDMI port.</li>
 <li>An HDMI to USB capture card with the <b>MacroSilicon MS2130</b> chip. Tested with a Waveshare card. Cheap MS2109 cards do not work.</li>
 <li>A 64-bit ARM phone with Android 10 or later and OTG support. Tested on a Galaxy Note 8.</li>
 <li>An HDMI cable or coupler, and a USB‑C OTG adapter.</li>
@@ -59,7 +59,7 @@ kbd{font:inherit;font-weight:600}
 <text x="252" y="48" fill="#16241d">HDMI</text><text x="567" y="48" fill="#16241d">USB, OTG</text>
 </g></svg>
 <ol>
-<li>Plug HDMI into the <b>dedicated graphics card</b>. A port on the mainboard may not work.</li>
+<li>Plug HDMI into the <b>dedicated graphics card</b> if the PC has one. If it only has integrated graphics, such as Intel UHD, use the port on the mainboard.</li>
 <li>Plug the card's USB end into the phone through the OTG adapter. The phone powers the card, so the PC only sees the card after this step.</li>
 </ol>
 
@@ -103,7 +103,7 @@ kbd{font:inherit;font-weight:600}
 </div>
 
 <h2>Claude Code over the phone's network</h2>
-<p>When the PC has no network connection, Claude Code can reach the Internet through the phone using the HDMI cable already in place. This needs an <b>NVIDIA</b> graphics card, and Claude Code must be installed and signed in on the PC.</p>
+<p>When the PC has no network connection, Claude Code can reach the Internet through the phone using the HDMI cable already in place. This needs <b>NVIDIA</b> or <b>Intel</b> graphics (12th generation Core or newer) with an up-to-date driver, and Claude Code must be installed and signed in on the PC.</p>
 <div class="two">
 <div>
 <h3>Pairing, once only</h3>
@@ -157,7 +157,7 @@ kbd{font:inherit;font-weight:600}
 <tr><td>The PC says “Card not found”</td><td>Check that the card is plugged into the phone for power and that HDMI is in the graphics card. Press <kbd>Win + P</kbd> and choose <b>Extend</b>.</td></tr>
 <tr><td>The phone says “HDMI card not found”</td><td>Turn on OTG in the phone's settings if it has that option. Unplug and reconnect firmly, flip the USB‑C plug, or try another OTG adapter.</td></tr>
 <tr><td>The PC has finished but the phone has not</td><td>Click <b>Send again</b>. Make sure no window, notification or mouse pointer is on the card's display.</td></tr>
-<tr><td>“The graphics card is altering the signal colours”</td><td>Turn off Night light, HDR and any colour adjustment app. In NVIDIA Control Panel, under Change resolution, set <b>Output dynamic range</b> to <b>Full</b> for the card's display.</td></tr>
+<tr><td>“The graphics card is altering the signal colours”</td><td>Turn off Night light, HDR and any colour adjustment app. In NVIDIA Control Panel, under Change resolution, set <b>Output dynamic range</b> to <b>Full</b> for the card's display. With Intel graphics, set the display's <b>Quantization range</b> to <b>Full</b> in Intel Graphics Command Center or Intel Graphics Software.</td></tr>
 <tr><td>“Signal lost, waiting for the PC to continue”</td><td>A loose cable, or the PC stopped. Check the cables and send again.</td></tr>
 <tr><td>Claude is “looking for the phone”</td><td>Open HDMI Data on the phone and wait about 15 seconds. If that does not help, unplug the card and plug it back in.</td></tr>
 <tr><td>Claude has no network</td><td>In the phone's settings, turn on <b>Let Claude use the network</b> and check the chosen network.</td></tr>

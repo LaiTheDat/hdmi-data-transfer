@@ -2,6 +2,16 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## Unreleased
+
+### Added
+
+- Claude Code over HDMI on PCs with Intel graphics, through the Intel driver's control library. Not yet tried on real hardware.
+
+### Fixed
+
+- An error reading the card's display stays on screen instead of flickering.
+
 ## 1.1.0 (2026-12-29)
 
 ### Added

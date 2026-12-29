@@ -154,6 +154,7 @@ impl Shared {
                 }
                 request = None;
                 link = claude;
+                if let Some(l) = &link { l.set_card_error(None); }
             }
             if producer.is_none() && link.is_none() { return Ok(()); }
 
@@ -161,7 +162,6 @@ impl Shared {
                 checked = Instant::now();
                 let c = find_card().ok_or("The HDMI card was unplugged")?;
                 if c != card { return Err("The card's display changed resolution or position.".into()); }
-                if let Some(l) = &link { l.set_card_error(None); }
             }
 
             let mut frame = None;

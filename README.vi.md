@@ -36,7 +36,7 @@ flowchart LR
 
 | Thiết bị | Yêu cầu |
 |---|---|
-| Máy tính | Windows 10/11 64-bit, một cổng HDMI trống trên card đồ họa |
+| Máy tính | Windows 10/11 64-bit, một cổng HDMI trống trên card đồ họa, hoặc trên mainboard nếu dùng đồ họa tích hợp |
 | Card thu hình | Chip **MacroSilicon MS2130** (USB `345F:2130`). Card MS2109 chỉ có hình nén nên không dùng được |
 | Điện thoại | Android 10 trở lên, ARM 64-bit, có OTG. Không cần root |
 
@@ -95,7 +95,7 @@ lời được mã hóa bằng ChaCha20-Poly1305.
 dùng Wi-Fi hay mạng di động. Có thể gửi file cùng lúc với Claude.
 
 > [!NOTE]
-> - Máy tính cần card đồ họa **NVIDIA**, vì app đọc kênh DDC qua NVAPI.
+> - Máy tính cần đồ họa **NVIDIA** hoặc **Intel** (Core thế hệ 12 trở lên), vì app đọc kênh DDC qua driver đồ họa. Phần Intel còn mới, chưa thử trên máy thật.
 > - Chỉ lời gọi API của Claude Code đi qua HDMI. Đăng nhập, tải trang web, MCP server và lệnh trong terminal vẫn dùng mạng của máy tính.
 > - Connector của claude.ai được tắt trong cửa sổ này, vì Claude Code phải gọi thẳng Anthropic để tải chúng.
 > - Trả lời dài sẽ chậm: khoảng 170 byte đã nén mỗi giây.
@@ -129,7 +129,7 @@ flowchart TB
 độ trong suốt, bật bằng vài thanh ghi, trả lại đúng giá trị từng pixel. Chọn 640×480 vì ở độ phân giải này HDMI dùng
 đủ dải màu 0–255, và 60 khung mỗi giây vừa khít băng thông USB 2.0.
 
-**Không cần gửi lại gói mất.** Hình HDMI chỉ đi một chiều, còn đường về qua EDID quá chậm và chỉ có trên card NVIDIA. Vì vậy máy tính phát mã
+**Không cần gửi lại gói mất.** Hình HDMI chỉ đi một chiều, còn đường về qua EDID quá chậm và tùy vào driver đồ họa. Vì vậy máy tính phát mã
 fountain RaptorQ (RFC 6330): nhận đủ *số lượng* gói là dựng lại được file, không quan trọng mất gói nào. Phần dư thường
 dưới 0,1%.
 

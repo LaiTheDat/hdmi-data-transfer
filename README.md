@@ -37,7 +37,7 @@ flowchart LR
 
 | Device | Requirements |
 |---|---|
-| PC | 64-bit Windows 10/11 with a free HDMI port on the graphics card |
+| PC | 64-bit Windows 10/11 with a free HDMI port on the graphics card, or on the mainboard for integrated graphics |
 | Capture card | **MacroSilicon MS2130** chip (USB `345F:2130`). MS2109 cards only deliver compressed video and will not work |
 | Phone | Android 10 or later, 64-bit ARM, USB OTG. No root needed |
 
@@ -96,7 +96,7 @@ The phone shows the connection state, the number of requests and the data used. 
 access, or limit it to Wi-Fi or mobile data. Files can be sent while Claude is working.
 
 > [!NOTE]
-> - The PC needs an **NVIDIA** graphics card, because the app reads the DDC channel through NVAPI.
+> - The PC needs **NVIDIA** or **Intel** graphics (12th generation Core or newer), because the app reads the DDC channel through the graphics driver. Intel support is new and has not been tried on real hardware yet.
 > - Only Claude Code's API calls go over HDMI. Signing in, fetching web pages, MCP servers and terminal commands still use the PC's own network.
 > - claude.ai connectors are turned off in this window, because Claude Code would contact Anthropic directly to load them.
 > - Long replies are slow: about 170 compressed bytes per second.
@@ -130,8 +130,8 @@ flowchart TB
 data. The MS2130 has a transparent mode, enabled through a few registers, that returns the exact value of each pixel.
 At 640×480 HDMI uses the full 0–255 colour range, and 60 frames per second just fits USB 2.0 bandwidth.
 
-**Lost packets are never resent.** The HDMI picture only goes one way, and the EDID return path is too slow and only
-available with NVIDIA cards. Instead the PC sends a RaptorQ fountain code (RFC 6330): once the phone has *enough*
+**Lost packets are never resent.** The HDMI picture only goes one way, and the EDID return path is too slow and
+depends on the graphics driver. Instead the PC sends a RaptorQ fountain code (RFC 6330): once the phone has *enough*
 packets it can rebuild the file, no matter which ones went missing. The overhead is usually below 0.1%.
 
 **Three layers of checks.** CRC32 rejects damaged packets, RaptorQ makes up for lost ones, and SHA-256 verifies the whole

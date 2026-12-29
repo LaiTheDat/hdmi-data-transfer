@@ -204,7 +204,7 @@ impl Link {
             if ddc.is_none() || read_ok.elapsed() > Duration::from_secs(5) {
                 read_ok = Instant::now();
                 ddc = match find_card().map(|c| ddc::Ddc::open(&c.device)) {
-                    Some(Ok(d)) => Some(d),
+                    Some(Ok(d)) => { self.set_card_error(None); Some(d) }
                     Some(Err(e)) => { self.set_card_error(Some(e)); None }
                     None => None,
                 };
